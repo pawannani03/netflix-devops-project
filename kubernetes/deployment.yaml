@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: netflix-deployment
+  namespace: netflix
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: netflix
+
+  template:
+    metadata:
+      labels:
+        app: netflix
+
+    spec:
+      containers:
+        - name: netflix-container
+
+          image: REPLACE_WITH_ECR_IMAGE
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 5000
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

@@ -1,0 +1,9 @@
+.git
+.gitlab
+__pycache__
+*.pyc
+.venv
+venv
+.env
+terraform/
+kubernetes/
