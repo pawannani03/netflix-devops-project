@@ -57,6 +57,10 @@ module "vpc" {
 
 # EKS Cluster
 
+
+# EKS Cluster
+
+
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "21.24.2"
@@ -72,10 +76,19 @@ module "eks" {
 
   enable_cluster_creator_admin_permissions = true
 
+  addons = {
+    coredns = {}
+    kube-proxy = {}
+    vpc-cni = {
+      before_compute = true
+    }
+  }
+
   eks_managed_node_groups = {
     netflix_workers = {
-      name           = "netflix-worker-nodes"
-      instance_types = [var.instance_type]
+      name = "netflix-worker-nodes"
+
+      instance_types = ["t3.medium"]
 
       min_size     = 2
       max_size     = 2
