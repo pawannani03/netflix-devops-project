@@ -21,7 +21,7 @@ spec:
       containers:
         - name: netflix-container
 
-          image: REPLACE_WITH_ECR_IMAGE
+          image: 496336473825.dkr.ecr.us-east-1.amazonaws.com/netflix-clone:latest
 
           imagePullPolicy: Always
 
